@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseCRM — Zero-Entry AI CRM for High-Velocity Teams</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 250, 252, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    /* Container & Sections */
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 72px 0; }
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto 40px; }
+    .section-head h2 {
+      font-size: clamp(26px, 3.6vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 10px 0 12px;
+      line-height: 1.15;
+    }
+    .section-head p { color: var(--text-muted); font-size: 16px; }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+      background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(79,70,229,0.12), transparent 65%);
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      max-width: 860px;
+      margin: 18px auto 18px;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed, #0ea5e9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      max-width: 660px;
+      margin: 0 auto 28px;
+      font-size: 17px;
+      color: var(--text-muted);
+    }
+    .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px; }
+
+    /* Founding 50 Progress Banner */
+    .f50-bar-card {
+      max-width: 620px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-sm);
+      text-align: left;
+    }
+    .f50-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+    .progress-track { height: 8px; background: var(--surface-subtle); border-radius: 99px; overflow: hidden; }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4f46e5, #10b981);
+      border-radius: 99px;
+      transition: width 0.4s ease;
+    }
+
+    /* Feature Hub */
+    .hub-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      scrollbar-width: thin;
+    }
+    .hub-tab {
+      flex: 0 0 auto;
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s;
+    }
+    .hub-tab:hover { border-color: var(--primary); color: var(--primary); }
+    .hub-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79,70,229,0.25);
+    }
+
+    .hub-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      min-height: 480px;
+    }
+    .hub-pane { display: none; }
+    .hub-pane.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .pane-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pane-head h3 { font-size: 19px; font-weight: 800; }
+    .pane-head p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Mini Kanban */
+    .mini-kanban {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(220px, 1fr));
+      gap: 14px;
+      overflow-x: auto;
+    }
+    .k-col {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      min-height: 310px;
+    }
+    .k-col.drag-over { border-color: var(--primary); background: var(--primary-soft); }
+    .k-col-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; font-weight: 700; }
+    .k-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      margin-bottom: 9px;
+      cursor: grab;
+      box-shadow: var(--shadow-sm);
+    }
+    .k-card:hover { border-color: var(--primary); }
+    .k-card-title { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+    .k-card-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+    .k-card-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+
+    /* Split 2-col layout inside panes */
+    .split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .split-sidebar { display: grid; grid-template-columns: 270px 1fr; gap: 18px; }
+    .box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      padding: 16px;
+      border-radius: 12px;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--surface); }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg); font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Workflow steps */
+    .wf-step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 10px;
+      transition: all 0.25s;
+    }
+    .wf-step.running { border-color: var(--primary); background: var(--primary-soft); transform: scale(1.01); }
+    .wf-step.done { border-color: var(--emerald); background: var(--emerald-soft); }
+    .wf-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--surface-subtle);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 12px; flex-shrink: 0;
+    }
+    .wf-step.done .wf-num { background: var(--emerald); color: #fff; }
+    .wf-step.running .wf-num { background: var(--primary); color: #fff; }
+
+    /* Analytics bars */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    .kpi-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .kpi-val { font-size: 22px; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
+    .bar-chart { display: flex; align-items: flex-end; gap: 14px; height: 180px; padding: 16px 10px 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 6px; }
+    .bar-fill { width: 100%; max-width: 48px; background: linear-gradient(180deg, #6366f1, #4f46e5); border-radius: 7px 7px 0 0; transition: height 0.35s ease; position: relative; }
+    .bar-fill:hover { opacity: 0.88; }
+    .bar-lbl { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+
+    /* Mobile Mockup */
+    .phone-frame {
+      max-width: 300px;
+      margin: 0 auto;
+      background: #0f172a;
+      border-radius: 28px;
+      padding: 12px;
+      box-shadow: var(--shadow-lg);
+      color: #fff;
+    }
+    .phone-screen { background: #1e293b; border-radius: 20px; padding: 14px; min-height: 310px; }
+
+    /* Industry Cards */
+    .ind-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 22px; }
+    .ind-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stage-chain { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px; align-items: center; }
+    .stage-pill { background: var(--primary-soft); color: var(--primary); padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .price-card.featured {
+      border: 2px solid var(--primary);
+      box-shadow: 0 12px 30px rgba(79,70,229,0.14);
+      position: relative;
+    }
+    .price-num { font-size: 34px; font-weight: 900; letter-spacing: -0.03em; margin: 10px 0 4px; }
+    .price-list { list-style: none; margin: 16px 0 22px; flex: 1; font-size: 13.5px; color: var(--text-muted); }
+    .price-list li { padding: 5px 0; display: flex; gap: 8px; }
+
+    /* Roadmap */
+    .roadmap-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .road-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 36px 0;
+      margin-top: 40px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 980px) {
+      .split-2, .split-sidebar, .pricing-grid, .roadmap-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sticky Navbar -->
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">P</span>
+      <span>PulseCRM</span>
+      <span class="badge badge-primary" style="font-size:11px;">Founding 50</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#features">Features Hub</a>
+      <a href="#industries">Industries</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#roadmap">2027–2028 Roadmap</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="currency-toggle" aria-label="Currency switcher">
+        <button id="cur-inr" class="active" onclick="setCurrency('INR')">₹ INR</button>
+        <button id="cur-usd" onclick="setCurrency('USD')">$ USD</button>
+      </div>
+      <a href="login.html" class="btn btn-ghost btn-sm">Sign In</a>
+      <a href="app.html" class="btn btn-secondary btn-sm">Live Workspace →</a>
+      <button class="btn btn-primary btn-sm" onclick="openF50Modal()">Claim Free Year</button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <span class="badge badge-emerald">● Built for India &amp; Global SMBs · DPDP-Ready 2027</span>
+    <h1>The <span>Zero-Entry AI CRM</span> that updates itself from WhatsApp, Email &amp; Calls.</h1>
+    <p class="hero-sub">
+      Replace messy spreadsheets and bloated enterprise CRMs. Capture leads automatically, manage multi-stage Kanban pipelines, and run tenant-isolated AI summaries—free for 1 full year for our Founding 50 teams.
+    </p>
+    <div class="hero-cta">
+      <a href="app.html" class="btn btn-primary btn-lg">Launch Live CRM Workspace →</a>
+      <button class="btn btn-secondary btn-lg" onclick="openF50Modal()">Join Founding 50 (Free 1 Year)</button>
+      <a href="#features" class="btn btn-ghost btn-lg">Explore 8 Interactive Tabs ↓</a>
+    </div>
+
+    <div class="f50-bar-card">
+      <div class="f50-row">
+        <span>Founding 50 Beta Program (2027 Cohort — 100% Free for 12 Months)</span>
+        <span class="badge badge-primary" id="f50-count-badge">38 / 50 Claimed</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="f50-progress-fill" style="width: 76%;"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-light);margin-top:7px;">
+        <span>Includes 50% lifetime discount on 2028 Global Launch</span>
+        <span id="f50-spots-left">12 spots remaining</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8-Tab Interactive Features Hub -->
+<section id="features" style="padding-top:28px;">
+  <div class="container">
+    <div class="section-head">
+      <span class="badge badge-primary">Interactive Product Tour</span>
+      <h2>Test every core CRM engine right on this page</h2>
+      <p>Switch tabs below to drag deals, extract AI quotes, send WhatsApp templates, add JSONB custom columns, simulate automations, and test webhook deliveries.</p>
+    </div>
+
+    <div class="hub-tabs" role="tablist">
+      <button class="hub-tab active" data-tab="pipeline">1. Pipeline &amp; Deals</button>
+      <button class="hub-tab" data-tab="ai">2. AI Copilot</button>
+      <button class="hub-tab" data-tab="inbox">3. WhatsApp &amp; Email</button>
+      <button class="hub-tab" data-tab="contacts">4. Contacts &amp; JSONB Fields</button>
+      <button class="hub-tab" data-tab="workflows">5. Automations</button>
+      <button class="hub-tab" data-tab="analytics">6. Analytics &amp; Forecast</button>
+      <button class="hub-tab" data-tab="api">7. API &amp; Webhooks</button>
+      <button class="hub-tab" data-tab="security">8. Security, DPDP &amp; Mobile</button>
+    </div>
+
+    <div class="hub-stage">
+
+      <!-- TAB 1: PIPELINE -->
+      <div class="hub-pane active" id="pane-pipeline">
+        <div class="pane-head">
+          <div>
+            <h3>Drag-and-Drop Kanban Pipeline</h3>
+            <p>Drag cards across columns or click <strong>Move →</strong> to watch weighted revenue forecast update live.</p>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <span class="badge badge-slate">Total: <strong id="mk-total" style="margin-left:4px;"></strong></span>
+            <span class="badge badge-emerald">Weighted Forecast: <strong id="mk-weighted" style="margin-left:4px;"></strong></span>
+            <a href="app.html#pipeline" class="btn btn-primary btn-sm">Open Full Board →</a>
+          </div>
+        </div>
+        <div class="mini-kanban" id="mini-kanban"></div>
+      </div>
+
+      <!-- TAB 2: AI COPILOT -->
+      <div class="hub-pane" id="pane-ai">
+        <div class="pane-head">
+          <div>
+            <h3>Zero-Entry AI Capture &amp; Smart Model Routing</h3>
+            <p>Select a real customer input and run structured JSON extraction routed to low-cost high-speed LLM tiers.</p>
+          </div>
+          <span class="badge badge-primary">Zero Data Retention (ZDR) Active</span>
+        </div>
+        <div class="split-2">
+          <div class="box">
+            <div class="label">1. Choose Unstructured Sales Input</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+              <button class="btn btn-sm btn-secondary ai-src-btn" data-src="wa" onclick="selectAiSource('wa')">WhatsApp Quote</button>
+              <button class="btn btn-sm btn-secondary ai-src-btn" data-src="voice" onclick="selectAiSource('voice')">30s Field Voice Note</button>
+              <button class="btn btn-sm btn-secondary ai-src-btn" data-src="email" onclick="selectAiSource('email')">Client Objection Email</button>
+            </div>
+            <textarea id="ai-input-box" class="textarea" rows="7" style="font-size:13.5px;"></textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:8px;">
+              <span class="badge badge-amber" id="ai-route-badge">Route: Flash-Lite · Est. $0.0004/call</span>
+              <button class="btn btn-primary btn-sm" onclick="runAiExtraction()">Run AI Extraction ✨</button>
+            </div>
+          </div>
+          <div class="box">
+            <div class="label">2. Structured CRM Payload &amp; Action Preview</div>
+            <div class="code-box" id="ai-output-box" style="min-height:190px;">// Click "Run AI Extraction" to parse contact, deal value, stage, and follow-up task...</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+              <span style="font-size:12px;color:var(--text-muted);">Human-in-the-loop confirmation before writing</span>
+              <button class="btn btn-emerald btn-sm" id="ai-approve-btn" disabled onclick="approveAiRecord()">1-Click Approve &amp; Log ✓</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: WHATSAPP & EMAIL INBOX -->
+      <div class="hub-pane" id="pane-inbox">
+        <div class="pane-head">
+          <div>
+            <h3>360° Unified Omnichannel Inbox</h3>
+            <p>WhatsApp Cloud API, Gmail/Outlook BCC dropbox, and VoIP call logs unified on one customer timeline.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="badge badge-emerald">24h Free Service Window Active</span>
+            <button class="btn btn-secondary btn-xs" onclick="copyText('deals+tenant42@inbound.pulsecrm.app','BCC Dropbox address copied!')">Copy BCC Dropbox</button>
+          </div>
+        </div>
+        <div class="split-sidebar">
+          <div class="box" style="padding:10px;">
+            <div class="label" style="padding:4px 6px;">Channels</div>
+            <div style="display:flex;flex-direction:column;gap:6px;" id="inbox-list"></div>
+          </div>
+          <div class="box" style="display:flex;flex-direction:column;justify-content:space-between;min-height:310px;">
+            <div id="inbox-thread"></div>
+            <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+                <button class="btn btn-xs btn-secondary" onclick="injectTemplate('quote')">+ Quote Follow-Up Template</button>
+                <button class="btn btn-xs btn-secondary" onclick="injectTemplate('gst')">+ Request GST Details</button>
+                <button class="btn btn-xs btn-secondary" onclick="injectTemplate('demo')">+ Book 15m Demo Link</button>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <input id="inbox-reply" class="input" placeholder="Type a reply or insert a pre-approved template..." />
+                <button class="btn btn-primary btn-sm" onclick="sendInboxReply()">Send</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: CONTACTS & JSONB CUSTOM FIELDS -->
+      <div class="hub-pane" id="pane-contacts">
+        <div class="pane-head">
+          <div>
+            <h3>Contacts Directory + Live PostgreSQL JSONB Custom Fields</h3>
+            <p>Add custom industry columns (like <code>GSTIN</code>, <code>MOQ</code>, or <code>Renewal Date</code>) on the fly without schema migrations.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="hub-contact-search" class="input" style="width:210px;" placeholder="Search contacts..." oninput="renderHubContacts()" />
+            <input id="new-jsonb-col" class="input" style="width:170px;" placeholder="New field (e.g. MOQ)" />
+            <button class="btn btn-primary btn-sm" onclick="addHubJsonbCol()">+ Add Field</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;" id="jsonb-pill-bar"></div>
+        <div class="table-wrap">
+          <table id="hub-contacts-table"></table>
+        </div>
+      </div>
+
+      <!-- TAB 5: WORKFLOW AUTOMATIONS -->
+      <div class="hub-pane" id="pane-workflows">
+        <div class="pane-head">
+          <div>
+            <h3>Visual Workflow Engine (Triggers → Conditions → Actions)</h3>
+            <p>Pick an automation recipe and simulate a live background BullMQ worker execution trace.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="simulateWorkflow()">Simulate Workflow Run ▶</button>
+        </div>
+        <div class="split-2">
+          <div class="box">
+            <div class="label">Select Automation Recipe</div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;" id="wf-recipe-list"></div>
+          </div>
+          <div class="box">
+            <div class="label" style="margin-bottom:10px;">Live Execution Pipeline</div>
+            <div id="wf-steps-container"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: ANALYTICS & FORECAST -->
+      <div class="hub-pane" id="pane-analytics">
+        <div class="pane-head">
+          <div>
+            <h3>Revenue Analytics &amp; Stage Conversion Funnel</h3>
+            <p>Live bookings, velocity, and weighted forecast synced to your selected currency.</p>
+          </div>
+          <div class="currency-toggle">
+            <button class="active" id="an-m" onclick="setAnalyticsRange('monthly')">Monthly</button>
+            <button id="an-q" onclick="setAnalyticsRange('quarterly')">Quarterly</button>
+            <button id="an-y" onclick="setAnalyticsRange('annual')">Annual</button>
+          </div>
+        </div>
+        <div class="kpi-grid" id="an-kpis"></div>
+        <div class="split-2">
+          <div>
+            <div class="label" style="margin-bottom:8px;">Closed-Won Bookings Trend</div>
+            <div class="bar-chart" id="an-bars"></div>
+          </div>
+          <div class="box">
+            <div class="label" style="margin-bottom:12px;">Stage-to-Stage Conversion Funnel</div>
+            <div id="an-funnel" style="display:flex;flex-direction:column;gap:11px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 7: API & WEBHOOKS -->
+      <div class="hub-pane" id="pane-api">
+        <div class="pane-head">
+          <div>
+            <h3>Developer REST API &amp; Signed Outbound Webhooks</h3>
+            <p>Connect ERP, Tally, Shopify, or internal tools with scoped API keys and HMAC-SHA256 verified webhooks.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-sm" onclick="copyCurrentCode()">Copy Snippet</button>
+            <button class="btn btn-primary btn-sm" onclick="fireTestWebhook()">Send Test Event ⚡</button>
+          </div>
+        </div>
+        <div class="split-2">
+          <div>
+            <div style="display:flex;gap:6px;margin-bottom:10px;">
+              <button class="btn btn-xs btn-primary api-tab-btn" data-code="curl" onclick="setApiCode('curl')">cURL REST</button>
+              <button class="btn btn-xs btn-secondary api-tab-btn" data-code="node" onclick="setApiCode('node')">Node.js SDK</button>
+              <button class="btn btn-xs btn-secondary api-tab-btn" data-code="webhook" onclick="setApiCode('webhook')">HMAC Webhook</button>
+            </div>
+            <div class="code-box" id="api-code-display"></div>
+          </div>
+          <div class="box">
+            <div class="label" style="margin-bottom:10px;">Live Webhook Delivery Inspector</div>
+            <div id="webhook-log" style="display:flex;flex-direction:column;gap:8px;font-family:var(--mono);font-size:12px;">
+              <div style="padding:9px;background:var(--surface);border:1px solid var(--border);border-radius:8px;">
+                <span class="badge badge-emerald">200 OK</span> <strong>deal.stage_changed</strong> · 118ms · sig_verified=true
+              </div>
+              <div style="padding:9px;background:var(--surface);border:1px solid var(--border);border-radius:8px;">
+                <span class="badge badge-emerald">200 OK</span> <strong>contact.created</strong> · 94ms · sig_verified=true
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 8: SECURITY, DPDP & MOBILE -->
+      <div class="hub-pane" id="pane-security">
+        <div class="pane-head">
+          <div>
+            <h3>India DPDP (May 2027), Row-Level Security &amp; Field Mobile Companion</h3>
+            <p>Built from day one with PostgreSQL tenant isolation, 1-year security log retention, and offline-first voice capture.</p>
+          </div>
+          <span class="badge badge-emerald">RLS Enforced · AES-256 Encrypted</span>
+        </div>
+        <div class="split-2">
+          <div class="box">
+            <div class="label" style="margin-bottom:10px;">PostgreSQL Multi-Tenant RLS &amp; DPDP Controls</div>
+            <div class="code-box" style="margin-bottom:12px;">ALTER TABLE deals ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY tenant_isolation ON deals
+  USING (tenant_id = (auth.jwt() -&gt;&gt; 'tenant_id')::uuid);
+
+-- DPDP Audit Log Retention: 365+ days immutable log
+-- 1-Click Right-to-Erasure: purge_contact_pii(contact_id)</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;">
+              <div style="background:var(--surface);padding:10px;border-radius:8px;border:1px solid var(--border);">✓ Explicit Consent Capture</div>
+              <div style="background:var(--surface);padding:10px;border-radius:8px;border:1px solid var(--border);">✓ 72-Hr Breach Playbook</div>
+              <div style="background:var(--surface);padding:10px;border-radius:8px;border:1px solid var(--border);">✓ 365-Day Security Logs</div>
+              <div style="background:var(--surface);padding:10px;border-radius:8px;border:1px solid var(--border);">✓ 1-Click PII Erasure</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#94a3b8;margin-bottom:12px;">
+                  <span>PulseCRM Field Mobile</span>
+                  <span id="mob-net-badge" class="badge badge-emerald" style="font-size:10px;">Online · Synced</span>
+                </div>
+                <div style="background:#0f172a;padding:12px;border-radius:12px;margin-bottom:12px;">
+                  <div style="font-size:12px;color:#94a3b8;">Today's Field Visit</div>
+                  <div style="font-size:14px;font-weight:700;margin-top:2px;">Apex Packaging Plant, Chakan</div>
+                  <div style="font-size:12px;color:#38bdf8;margin-top:4px;">Deal: <span id="mob-deal-val"></span> · Negotiation</div>
+                </div>
+                <div style="background:#0f172a;padding:12px;border-radius:12px;margin-bottom:12px;">
+                  <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">30s Voice-to-CRM Logger</div>
+                  <div id="mob-voice-out" style="font-size:12px;color:#e2e8f0;min-height:46px;">Tap below after a client meeting to transcribe &amp; auto-schedule follow-up.</div>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn-primary btn-xs" style="flex:1;" onclick="simMobileVoice()">🎙 Record Note</button>
+                  <button class="btn btn-secondary btn-xs" onclick="toggleMobileOffline()" id="mob-off-btn">Offline Mode</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 5 Industry Templates -->
+<section id="industries" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-head">
+      <span class="badge badge-sky">Vertical Templates</span>
+      <h2>Pre-built pipelines for how your business actually sells</h2>
+      <p>Start with an industry blueprint—custom fields, stages, and WhatsApp templates pre-wired out of the box.</p>
+    </div>
+    <div class="ind-tabs" id="ind-tabs"></div>
+    <div class="ind-card" id="ind-detail"></div>
+  </div>
+</section>
+
+<!-- Dynamic Pricing -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <span class="badge badge-primary">Transparent Pricing</span>
+      <h2>Free for 1 year for our Founding 50. Built to scale in 2028.</h2>
+      <p>Zero hidden CRM bloat. Usage-capped AI credits and BYO WhatsApp Cloud API protect your budget.</p>
+      <div style="margin-top:16px;display:inline-flex;align-items:center;gap:10px;">
+        <div class="currency-toggle">
+          <button id="bill-mo" class="active" onclick="setBilling('monthly')">Monthly</button>
+          <button id="bill-yr" onclick="setBilling('annual')">Annual (Save 20%)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pricing-grid" id="pricing-grid"></div>
+
+    <div style="text-align:center;margin-top:24px;">
+      <button class="btn btn-secondary btn-sm" onclick="toggleMatrix()" id="matrix-btn">Show Full Feature Comparison Matrix ↓</button>
+    </div>
+
+    <div id="comparison-matrix" style="display:none;margin-top:18px;" class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Capability</th><th>Free</th><th>Starter</th><th>Pro / Growth</th><th>Enterprise</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Contacts &amp; Companies</td><td>Up to 500</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited + Sandbox</td></tr>
+          <tr><td>Custom Pipelines</td><td>1 Pipeline</td><td>3 Pipelines</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><td>JSONB Custom Fields</td><td>5 fields</td><td>25 fields</td><td>Unlimited</td><td>Unlimited + Custom Objects</td></tr>
+          <tr><td>Two-Way Email &amp; WhatsApp</td><td>BCC Dropbox</td><td>Gmail/Outlook + WA</td><td>Shared Inbox + Sequences</td><td>Dedicated IP + SLA</td></tr>
+          <tr><td>AI Copilot &amp; Extraction</td><td>50 credits/mo</td><td>500 credits/seat</td><td>2,500 credits/seat + RAG</td><td>Unlimited Pooled + ZDR SLA</td></tr>
+          <tr><td>Public REST API &amp; Webhooks</td><td>—</td><td>—</td><td>Included (HMAC Signed)</td><td>High Rate Limit + SCIM/SSO</td></tr>
+          <tr><td>DPDP &amp; Audit Logs</td><td>30-day log</td><td>365-day log</td><td>365-day + PII Erasure</td><td>Immutable + SOC 2 Pack</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 2027-2028 Roadmap -->
+<section id="roadmap" style="background:var(--surface);border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="section-head">
+      <span class="badge badge-emerald">Public Roadmap</span>
+      <h2>From Founding 50 Beta to 2028 Global Launch</h2>
+      <p>Clear milestones built directly with our first 50 real-world teams.</p>
+    </div>
+    <div class="roadmap-grid">
+      <div class="road-card">
+        <span class="badge badge-primary">Dec 2026 – Feb 2027</span>
+        <h3 style="margin:10px 0 6px;font-size:16px;">Wave 1 Core MVP (10 Users)</h3>
+        <p style="font-size:13.5px;color:var(--text-muted);">Multi-tenant RLS auth, Contacts, Kanban Deals, Activity Timeline, Tasks, and forgiving CSV import wizard.</p>
+      </div>
+      <div class="road-card">
+        <span class="badge badge-emerald">Mar – May 2027</span>
+        <h3 style="margin:10px 0 6px;font-size:16px;">All 50 Users &amp; DPDP Ready</h3>
+        <p style="font-size:13.5px;color:var(--text-muted);">Waves 2–3 self-serve onboarding, WhatsApp Cloud API, AI capture, and India DPDP Act compliance ahead of May 13, 2027.</p>
+      </div>
+      <div class="road-card">
+        <span class="badge badge-amber">Jun – Nov 2027</span>
+        <h3 style="margin:10px 0 6px;font-size:16px;">Automations, API &amp; Reviews</h3>
+        <p style="font-size:13.5px;color:var(--text-muted);">Workflow builder, public REST API, 30+ verified G2/Capterra reviews, 5 ROI case studies, and load testing for 5,000+ seats.</p>
+      </div>
+      <div class="road-card">
+        <span class="badge badge-sky">Q1 2028</span>
+        <h3 style="margin:10px 0 6px;font-size:16px;">Large-Scale Public Launch</h3>
+        <p style="font-size:13.5px;color:var(--text-muted);">Stripe + Razorpay UPI billing live, vertical template SEO launch, agency partner program, and SOC 2 readiness.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+    <div>
+      <div class="brand" style="margin-bottom:4px;"><span class="brand-icon">P</span> PulseCRM</div>
+      <div>Zero-entry AI CRM built for speed, WhatsApp workflows, and DPDP compliance.</div>
+    </div>
+    <div style="display:flex;gap:16px;font-weight:600;">
+      <a href="app.html">Live Workspace</a>
+      <a href="login.html">Sign In</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Founding 50 Charter Modal -->
+<div class="modal-backdrop" id="f50-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h3 style="font-size:18px;font-weight:800;">Claim Your Founding 50 Spot</h3>
+        <p style="font-size:12.5px;color:var(--text-muted);">100% Free for 12 Months + 50% Lifetime Discount in 2028</p>
+      </div>
+      <button class="btn btn-ghost btn-xs" onclick="closeF50Modal()">✕</button>
+    </div>
+    <form onsubmit="submitF50(event)">
+      <div class="modal-body">
+        <div class="box" style="margin-bottom:14px;font-size:12.5px;">
+          <strong>Founding 50 Mutual Charter:</strong>
+          <ul style="margin:6px 0 0 18px;color:var(--text-muted);">
+            <li>Use PulseCRM for real weekly pipeline tracking (not empty test data).</li>
+            <li>Join one 15-minute product feedback call per quarter.</li>
+            <li>Share an honest review on G2/Capterra/LinkedIn at Month 6–9.</li>
+          </ul>
+        </div>
+        <div style="display:grid;gap:11px;">
+          <div>
+            <label class="label">Full Name *</label>
+            <input id="f50-name" class="input" required placeholder="e.g. Rohan Deshmukh" />
+          </div>
+          <div>
+            <label class="label">Work Email *</label>
+            <input id="f50-email" type="email" class="input" required placeholder="rohan@company.com" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div>
+              <label class="label">Company / Workspace *</label>
+              <input id="f50-company" class="input" required placeholder="Apex Packaging Pvt Ltd" />
+            </div>
+            <div>
+              <label class="label">Industry</label>
+              <select id="f50-industry" class="select">
+                <option>Packaging &amp; Manufacturing</option>
+                <option>Agency / Consulting</option>
+                <option>B2B SaaS / IT</option>
+                <option>Real Estate</option>
+                <option>Clinics &amp; Local Services</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeF50Modal()">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-sm">Reserve Spot &amp; Open Workspace →</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-container" id="toasts"></div>
+
+<script>
+  const FX = 85; // 1 USD = 85 INR display conversion
+  let currency = localStorage.getItem('pulsecrm_currency') || 'INR';
+  let billing = 'monthly';
+  let analyticsRange = 'monthly';
+  let currentApiTab = 'curl';
+  let currentAiSrc = 'wa';
+  let selectedInboxId = 0;
+  let selectedWfId = 0;
+  let mobileOffline = false;
+  let activeIndustry = 0;
+
+  function fmtMoney(inrVal) {
+    if (currency === 'INR') {
+      if (inrVal >= 100000) return '₹' + (inrVal / 100000).toFixed(2).replace(/\.00$/, '') + 'L';
+      return '₹' + Math.round(inrVal).toLocaleString('en-IN');
+    }
+    const usd = Math.round(inrVal / FX);
+    return '$' + usd.toLocaleString('en-US');
+  }
+  function fmtSeatPrice(usd) {
+    if (usd === 0) return currency === 'INR' ? '₹0' : '$0';
+    return currency === 'INR' ? '₹' + (usd * FX).toLocaleString('en-IN') : '$' + usd;
+  }
+
+  function toast(msg) {
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    document.getElementById('toasts').appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  }
+
+  function copyText(txt, msg) {
+    if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    toast(msg || 'Copied to clipboard!');
+  }
+
+  // Currency Switcher
+  function setCurrency(cur) {
+    currency = cur;
+    localStorage.setItem('pulsecrm_currency', cur);
+    document.getElementById('cur-inr').classList.toggle('active', cur === 'INR');
+    document.getElementById('cur-usd').classList.toggle('active', cur === 'USD');
+    renderMiniKanban();
+    renderAnalytics();
+    renderPricing();
+    setApiCode(currentApiTab);
+    document.getElementById('mob-deal-val').textContent = fmtMoney(840000);
+  }
+
+  // Feature Hub Tabs
+  document.querySelectorAll('.hub-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.hub-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.hub-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('pane-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // --- TAB 1: MINI KANBAN ---
+  const mkStages = [
+    { id: 'lead', name: 'Lead In', prob: 0.2 },
+    { id: 'proposal', name: 'Proposal Sent', prob: 0.5 },
+    { id: 'negotiation', name: 'Negotiation', prob: 0.75 },
+    { id: 'won', name: 'Closed Won', prob: 1.0 }
+  ];
+  let mkDeals = [
+    { id: 'd1', title: 'Industrial Zipper Bags (50K)', company: 'Apex Packaging', val: 650000, stage: 'lead' },
+    { id: 'd2', title: 'Annual Retail Pouches Supply', company: 'FreshMart Foods', val: 420000, stage: 'proposal' },
+    { id: 'd3', title: 'Export Barrier Film Rollout', company: 'Vanguard Exports', val: 980000, stage: 'negotiation' },
+    { id: 'd4', title: 'Q1 Retail Display Cartons', company: 'Kisan Organics', val: 310000, stage: 'won' }
+  ];
+  let draggedId = null;
+
+  function renderMiniKanban() {
+    const wrap = document.getElementById('mini-kanban');
+    wrap.innerHTML = '';
+    let total = 0, weighted = 0;
+
+    mkStages.forEach((st, idx) => {
+      const deals = mkDeals.filter(d => d.stage === st.id);
+      const colSum = deals.reduce((s, d) => s + d.val, 0);
+      total += colSum;
+      weighted += colSum * st.prob;
+
+      const col = document.createElement('div');
+      col.className = 'k-col';
+      col.ondragover = e => { e.preventDefault(); col.classList.add('drag-over'); };
+      col.ondragleave = () => col.classList.remove('drag-over');
+      col.ondrop = e => {
+        e.preventDefault();
+        col.classList.remove('drag-over');
+        if (draggedId) {
+          const item = mkDeals.find(x => x.id === draggedId);
+          if (item) { item.stage = st.id; renderMiniKanban(); toast('Moved "' + item.title + '" to ' + st.name); }
+        }
+      };
+      col.innerHTML = `<div class="k-col-head"><span>${st.name} (${deals.length})</span><span style="color:var(--primary);">${fmtMoney(colSum)}</span></div>`;
+
+      deals.forEach(d => {
+        const card = document.createElement('div');
+        card.className = 'k-card';
+        card.draggable = true;
+        card.ondragstart = () => { draggedId = d.id; };
+        const nextStage = mkStages[(idx + 1) % mkStages.length];
+        card.innerHTML = `
+          <div class="k-card-title">${d.title}</div>
+          <div class="k-card-sub">${d.company}</div>
+          <div class="k-card-foot">
+            <strong style="font-size:13px;color:var(--emerald);">${fmtMoney(d.val)}</strong>
+            <button class="btn btn-xs btn-secondary" onclick="moveMiniDeal('${d.id}','${nextStage.id}')">Move →</button>
+          </div>`;
+        col.appendChild(card);
+      });
+      wrap.appendChild(col);
+    });
+    document.getElementById('mk-total').textContent = fmtMoney(total);
+    document.getElementById('mk-weighted').textContent = fmtMoney(weighted);
+  }
+  function moveMiniDeal(id, nextId) {
+    const d = mkDeals.find(x => x.id === id);
+    if (d) { d.stage = nextId; renderMiniKanban(); }
+  }
+
+  // --- TAB 2: AI COPILOT ---
+  const aiSamples = {
+    wa: {
+      route: 'Route: Flash-Lite · Est. $0.0004/call',
+      text: 'Hi team, this is Priya from Metro Agro Foods. We need 80,000 stand-up zipper pouches with matte finish delivered to Pune by Jan 20. Budget is around 5.4 lakhs. Please send formal GST quote by tomorrow 4pm.',
+      json: {
+        contact: 'Priya Nair',
+        company: 'Metro Agro Foods',
+        channel: 'WhatsApp Cloud API',
+        deal_title: '80K Stand-Up Zipper Pouches',
+        estimated_value_inr: 540000,
+        suggested_stage: 'Proposal Sent',
+        next_task: 'Send formal GST quote before tomorrow 4:00 PM',
+        confidence: 0.96
+      }
+    },
+    voice: {
+      route: 'Route: Voice STT + Flash · Est. $0.0018/call',
+      text: '[30s Field Voice Note] Just stepped out of Chakan plant with Vikram Mehta at Bharat Auto Parts. They loved the heavy-duty industrial bags sample. Moving deal to Negotiation for 12 lakh annual contract. Remind me to send revised payment terms on Monday.',
+      json: {
+        contact: 'Vikram Mehta',
+        company: 'Bharat Auto Parts',
+        channel: 'Mobile Voice Note',
+        deal_title: 'Annual Heavy-Duty Industrial Bags',
+        estimated_value_inr: 1200000,
+        suggested_stage: 'Negotiation',
+        next_task: 'Send revised 30-day credit terms on Monday',
+        confidence: 0.94
+      }
+    },
+    email: {
+      route: 'Route: Mid-Tier Reasoning · Est. $0.0029/call',
+      text: 'Subject: Re: Annual CRM Proposal\nHi, our CFO reviewed the quote. Pricing works if we can start with 25 seats and get DPDP audit log export included. Can we do a quick security walkthrough Thursday?',
+      json: {
+        contact: 'Ananya Kulkarni',
+        company: 'FinEdge Logistics',
+        channel: 'Gmail Sync',
+        objection_detected: 'Seat ramp-up + DPDP audit export confirmation',
+        suggested_stage: 'Negotiation',
+        draft_reply: 'Hi Ananya — yes, 25-seat rollout + DPDP audit log export is included. Sending Thursday 11 AM calendar invite.',
+        confidence: 0.95
+      }
+    }
+  };
+
+  function selectAiSource(key) {
+    currentAiSrc = key;
+    document.querySelectorAll('.ai-src-btn').forEach(b => {
+      b.classList.toggle('btn-primary', b.dataset.src === key);
+      b.classList.toggle('btn-secondary', b.dataset.src !== key);
+    });
+    document.getElementById('ai-input-box').value = aiSamples[key].text;
+    document.getElementById('ai-route-badge').textContent = aiSamples[key].route;
+    document.getElementById('ai-output-box').textContent = '// Ready — click "Run AI Extraction" to parse structured JSON...';
+    document.getElementById('ai-approve-btn').disabled = true;
+  }
+
+  function runAiExtraction() {
+    const out = document.getElementById('ai-output-box');
+    out.textContent = '// Extracting entities, buying intent & tasks...';
+    setTimeout(() => {
+      out.textContent = JSON.stringify(aiSamples[currentAiSrc].json, null, 2);
+      document.getElementById('ai-approve-btn').disabled = false;
+      toast('AI extracted deal & follow-up task in 340ms');
+    }, 320);
+  }
+
+  function approveAiRecord() {
+    toast('Approved! Contact, Deal & Task logged to CRM timeline.');
+    document.getElementById('ai-approve-btn').disabled = true;
+  }
+
+  // --- TAB 3: UNIFIED INBOX ---
+  const inboxThreads = [
+    {
+      channel: 'WhatsApp', badge: 'badge-emerald', contact: 'Priya Nair · Metro Agro',
+      messages: [
+        { from: 'client', text: 'Received the sample pack today. Print finish looks crisp!', time: '10:14 AM' },
+        { from: 'me', text: 'Glad you liked it Priya! Shall I lock the 50,000 unit rate card?', time: '10:18 AM' }
+      ]
+    },
+    {
+      channel: 'Gmail Sync', badge: 'badge-primary', contact: 'Siddharth Rao · Nova Retail',
+      messages: [
+        { from: 'client', text: 'Auto-logged via BCC: Please share updated delivery schedule for Mumbai warehouse.', time: 'Yesterday' }
+      ]
+    },
+    {
+      channel: 'VoIP Call', badge: 'badge-amber', contact: 'Vikram Mehta · Bharat Auto',
+      messages: [
+        { from: 'client', text: 'Call Recording (04m 18s) · AI Summary: Confirmed Q1 volume increase by 20%. Follow up Friday.', time: '2 days ago' }
+      ]
+    }
+  ];
+
+  function renderInbox() {
+    const list = document.getElementById('inbox-list');
+    list.innerHTML = inboxThreads.map((t, i) => `
+      <button class="btn btn-sm ${i === selectedInboxId ? 'btn-primary' : 'btn-secondary'}" style="justify-content:flex-start;text-align:left;" onclick="selectedInboxId=${i};renderInbox();">
+        <span style="overflow:hidden;text-overflow:ellipsis;"><strong>${t.channel}:</strong> ${t.contact}</span>
+      </button>`).join('');
+
+    const active = inboxThreads[selectedInboxId];
+    document.getElementById('inbox-thread').innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <strong>${active.contact}</strong>
+        <span class="badge ${active.badge}">${active.channel}</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        ${active.messages.map(m => `
+          <div style="max-width:85%;align-self:${m.from==='me'?'flex-end':'flex-start'};background:${m.from==='me'?'var(--primary)':'var(--surface)'};color:${m.from==='me'?'#fff':'var(--text)'};border:1px solid ${m.from==='me'?'var(--primary)':'var(--border)'};padding:9px 12px;border-radius:11px;font-size:13px;">
+            <div>${m.text}</div>
+            <div style="font-size:10.5px;opacity:0.75;margin-top:4px;text-align:right;">${m.time}</div>
+          </div>`).join('')}
+      </div>`;
+  }
+
+  function injectTemplate(type) {
+    const map = {
+      quote: 'Hi! Sharing our revised quote PDF. Valid for 14 days — reply YES to confirm production slot.',
+      gst: 'Could you please share your GSTIN and billing address so we can generate the proforma invoice?',
+      demo: 'Here is my calendar link for a quick 15-minute walkthrough: pulsecrm.app/demo'
+    };
+    document.getElementById('inbox-reply').value = map[type];
+  }
+
+  function sendInboxReply() {
+    const inp = document.getElementById('inbox-reply');
+    if (!inp.value.trim()) return;
+    inboxThreads[selectedInboxId].messages.push({ from: 'me', text: inp.value.trim(), time: 'Just now' });
+    inp.value = '';
+    renderInbox();
+    toast('Message sent & logged to 360° timeline');
+  }
+
+  // --- TAB 4: CONTACTS & JSONB ---
+  let hubCols = ['GSTIN', 'Renewal Date'];
+  const hubContacts = [
+    { name: 'Priya Nair', company: 'Metro Agro Foods', status: 'Hot Lead', custom: { GSTIN: '27AABCM1234F1Z5', 'Renewal Date': '2027-06-15' } },
+    { name: 'Vikram Mehta', company: 'Bharat Auto Parts', status: 'Negotiation', custom: { GSTIN: '27AAACB9988K1Z2', 'Renewal Date': '2027-09-01' } },
+    { name: 'Ananya Kulkarni', company: 'FinEdge Logistics', status: 'Customer', custom: { GSTIN: '29AADCF4411P1Z9', 'Renewal Date': '2027-12-30' } }
+  ];
+
+  function renderHubContacts() {
+    const q = (document.getElementById('hub-contact-search').value || '').toLowerCase();
+    document.getElementById('jsonb-pill-bar').innerHTML = hubCols.map(c =>
+      `<span class="badge badge-primary">JSONB: ${c} <button style="border:none;background:none;color:inherit;cursor:pointer;font-weight:800;margin-left:4px;" onclick="removeHubJsonbCol('${c}')">×</button></span>`
+    ).join('');
+
+    const filtered = hubContacts.filter(c => c.name.toLowerCase().includes(q) || c.company.toLowerCase().includes(q));
+    const tbl = document.getElementById('hub-contacts-table');
+    tbl.innerHTML = `
+      <thead><tr><th>Contact</th><th>Company</th><th>Status</th>${hubCols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
+      <tbody>
+        ${filtered.map(c => `
+          <tr>
+            <td><strong>${c.name}</strong></td>
+            <td>${c.company}</td>
+            <td><span class="badge badge-emerald">${c.status}</span></td>
+            ${hubCols.map(col => `<td style="font-family:var(--mono);font-size:12.5px;">${c.custom[col] || '—'}</td>`).join('')}
+          </tr>`).join('')}
+      </tbody>`;
+  }
+
+  function addHubJsonbCol() {
+    const inp = document.getElementById('new-jsonb-col');
+    const val = inp.value.trim();
+    if (!val || hubCols.includes(val)) return;
+    hubCols.push(val);
+    hubContacts.forEach((c, i) => { c.custom[val] = ['50,000 units', '25,000 units', 'Enterprise'][i % 3]; });
+    inp.value = '';
+    renderHubContacts();
+    toast('Added JSONB custom field "' + val + '"');
+  }
+
+  function removeHubJsonbCol(col) {
+    hubCols = hubCols.filter(c => c !== col);
+    renderHubContacts();
+  }
+
+  // --- TAB 5: WORKFLOWS ---
+  const wfRecipes = [
+    {
+      name: 'Stale Proposal Auto-Nudge',
+      steps: [
+        'Trigger: Deal stays in "Proposal Sent" for 72 hours',
+        'Condition: No inbound email or WhatsApp reply logged',
+        'Action 1: Draft context-aware follow-up via AI Copilot',
+        'Action 2: Notify Deal Owner on Slack & Mobile Push'
+      ]
+    },
+    {
+      name: 'Instant Website Lead Routing',
+      steps: [
+        'Trigger: New Lead submitted via Website / Meta Lead Ad',
+        'Condition: Deal budget > ₹3L or Enterprise domain',
+        'Action 1: Assign round-robin to Senior Sales Rep',
+        'Action 2: Send instant WhatsApp welcome template'
+      ]
+    },
+    {
+      name: 'Closed-Won Invoice & Onboarding',
+      steps: [
+        'Trigger: Deal moved to "Closed Won"',
+        'Condition: GSTIN field present in JSONB custom data',
+        'Action 1: Fire HMAC Webhook to Tally / Zoho Books',
+        'Action 2: Create 3 onboarding tasks for Account Manager'
+      ]
+    }
+  ];
+
+  function renderWorkflows() {
+    document.getElementById('wf-recipe-list').innerHTML = wfRecipes.map((r, i) => `
+      <button class="btn btn-sm ${i===selectedWfId?'btn-primary':'btn-secondary'}" style="justify-content:flex-start;" onclick="selectedWfId=${i};renderWorkflows();">${r.name}</button>
+    `).join('');
+    document.getElementById('wf-steps-container').innerHTML = wfRecipes[selectedWfId].steps.map((s, idx) => `
+      <div class="wf-step" id="wf-step-${idx}">
+        <span class="wf-num">${idx+1}</span>
+        <span style="font-size:13.5px;font-weight:500;">${s}</span>
+      </div>`).join('');
+  }
+
+  function simulateWorkflow() {
+    const steps = wfRecipes[selectedWfId].steps;
+    steps.forEach((_, i) => {
+      const el = document.getElementById('wf-step-' + i);
+      el.classList.remove('running', 'done');
+    });
+    steps.forEach((_, i) => {
+      setTimeout(() => {
+        const el = document.getElementById('wf-step-' + i);
+        el.classList.add('running');
+        setTimeout(() => {
+          el.classList.remove('running');
+          el.classList.add('done');
+          if (i === steps.length - 1) toast('Workflow completed cleanly in 1.1s (BullMQ)');
+        }, 380);
+      }, i * 450);
+    });
+  }
+
+  // --- TAB 6: ANALYTICS ---
+  const anData = {
+    monthly: { rev: 2850000, forecast: 4120000, win: '31%', cycle: '14 days', bars: [{l:'W1',v:520000},{l:'W2',v:710000},{l:'W3',v:640000},{l:'W4',v:980000}] },
+    quarterly: { rev: 8450000, forecast: 12600000, win: '34%', cycle: '16 days', bars: [{l:'Oct',v:2400000},{l:'Nov',v:2850000},{l:'Dec',v:3200000}] },
+    annual: { rev: 34200000, forecast: 48500000, win: '36%', cycle: '15 days', bars: [{l:'Q1',v:6900000},{l:'Q2',v:8100000},{l:'Q3',v:9100000},{l:'Q4',v:10100000}] }
+  };
+
+  function setAnalyticsRange(r) {
+    analyticsRange = r;
+    ['m','q','y'].forEach((k, idx) => {
+      const val = ['monthly','quarterly','annual'][idx];
+      document.getElementById('an-' + k).classList.toggle('active', val === r);
+    });
+    renderAnalytics();
+  }
+
+  function renderAnalytics() {
+    const d = anData[analyticsRange];
+    document.getElementById('an-kpis').innerHTML = `
+      <div class="kpi-card"><div class="kpi-label">Closed Bookings</div><div class="kpi-val" style="color:var(--emerald);">${fmtMoney(d.rev)}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Weighted Forecast</div><div class="kpi-val" style="color:var(--primary);">${fmtMoney(d.forecast)}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Win Rate</div><div class="kpi-val">${d.win}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Avg Deal Cycle</div><div class="kpi-val">${d.cycle}</div></div>`;
+
+    const maxV = Math.max(...d.bars.map(b => b.v));
+    document.getElementById('an-bars').innerHTML = d.bars.map(b => `
+      <div class="bar-col">
+        <span style="font-size:11px;font-weight:700;color:var(--text);">${fmtMoney(b.v)}</span>
+        <div class="bar-fill" style="height:${Math.max(18, Math.round((b.v/maxV)*125))}px;" title="${b.l}: ${fmtMoney(b.v)}"></div>
+        <span class="bar-lbl">${b.l}</span>
+      </div>`).join('');
+
+    const funnel = [
+      { s: 'Lead In (120)', pct: 100 },
+      { s: 'Qualified (74)', pct: 62 },
+      { s: 'Proposal Sent (46)', pct: 38 },
+      { s: 'Closed Won (38)', pct: 32 }
+    ];
+    document.getElementById('an-funnel').innerHTML = funnel.map(f => `
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:4px;"><span>${f.s}</span><span>${f.pct}%</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:${f.pct}%;"></div></div>
+      </div>`).join('');
+  }
+
+  // --- TAB 7: API & WEBHOOKS ---
+  function getApiSnippets() {
+    const val = currency === 'INR' ? 650000 : 7650;
+    const cur = currency;
+    return {
+      curl: `curl -X POST https://api.pulsecrm.app/v1/deals \\
+  -H "Authorization: Bearer pcrm_live_9f82a..." \\
+  -H "Idempotency-Key: order-2027-014" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "title": "Industrial Zipper Bags (50K)",
+    "value": ${val},
+    "currency": "${cur}",
+    "stage": "proposal",
+    "custom_fields": { "gstin": "27AABCM1234F1Z5" }
+  }'`,
+      node: `import { PulseCRM } from '@pulsecrm/sdk';
+
+const crm = new PulseCRM({ apiKey: process.env.PULSECRM_KEY });
+
+const deal = await crm.deals.create({
+  title: 'Industrial Zipper Bags (50K)',
+  value: ${val},
+  currency: '${cur}',
+  customFields: { gstin: '27AABCM1234F1Z5', moq: 50000 }
+});`,
+      webhook: `// Header: X-PulseCRM-Signature: sha256=8c7f3b...
+{
+  "event": "deal.won",
+  "tenant_id": "tnt_01J9X4...",
+  "timestamp": "2027-04-12T09:14:22Z",
+  "data": {
+    "deal_id": "dl_8821",
+    "value": ${val},
+    "currency": "${cur}",
+    "owner": "rohan@company.com"
+  }
+}`
+    };
+  }
+
+  function setApiCode(tab) {
+    currentApiTab = tab;
+    document.querySelectorAll('.api-tab-btn').forEach(b => {
+      b.classList.toggle('btn-primary', b.dataset.code === tab);
+      b.classList.toggle('btn-secondary', b.dataset.code !== tab);
+    });
+    document.getElementById('api-code-display').textContent = getApiSnippets()[tab];
+  }
+  function copyCurrentCode() { copyText(getApiSnippets()[currentApiTab], 'API snippet copied!'); }
+  function fireTestWebhook() {
+    const log = document.getElementById('webhook-log');
+    const ms = 75 + Math.floor(Math.random() * 80);
+    const row = document.createElement('div');
+    row.style.cssText = 'padding:9px;background:var(--emerald-soft);border:1px solid #a7f3d0;border-radius:8px;';
+    row.innerHTML = `<span class="badge badge-emerald">200 OK</span> <strong>deal.won</strong> · ${ms}ms · sig_verified=true · just now`;
+    log.prepend(row);
+    toast('Test HMAC webhook delivered (200 OK)');
+  }
+
+  // --- TAB 8: MOBILE SIM ---
+  function simMobileVoice() {
+    const out = document.getElementById('mob-voice-out');
+    out.textContent = 'Listening (0:04)... Transcribing voice note...';
+    setTimeout(() => {
+      out.innerHTML = '<strong>Logged ✓</strong> "Client approved sample; sending revised GST invoice Monday." → Task created.';
+      toast(mobileOffline ? 'Saved to Offline SQLite Queue (will auto-sync)' : 'Voice note synced to Deal timeline!');
+    }, 550);
+  }
+  function toggleMobileOffline() {
+    mobileOffline = !mobileOffline;
+    const b = document.getElementById('mob-net-badge');
+    b.textContent = mobileOffline ? 'Offline · Local Cache' : 'Online · Synced';
+    b.className = 'badge ' + (mobileOffline ? 'badge-amber' : 'badge-emerald');
+    document.getElementById('mob-off-btn').textContent = mobileOffline ? 'Reconnect' : 'Offline Mode';
+    toast(mobileOffline ? 'Offline Cache Enabled — work anywhere without signal' : 'Back online — queued field logs synced!');
+  }
+
+  // --- INDUSTRY TEMPLATES ---
+  const industries = [
+    {
+      name: 'Packaging & Manufacturing',
+      desc: 'Track B2B bulk RFQs, sample dispatches, MOQ pricing tiers, GSTIN records, and repeat distributor reorders.',
+      stages: ['RFQ Received', 'Sample Dispatched', 'Quote Sent', 'PO Negotiation', 'Dispatch Won'],
+      fields: ['GSTIN', 'MOQ (Units)', 'Pouch Size / Micron', 'Credit Days']
+    },
+    {
+      name: 'Digital Agencies',
+      desc: 'Manage retainers, discovery calls, scope proposals, client onboarding checklists, and monthly renewal health.',
+      stages: ['Discovery Call', 'Audit Ready', 'Proposal Sent', 'Contract Review', 'Retainer Active'],
+      fields: ['Monthly Retainer', 'Service Line', 'Renewal Date', 'Client Slack ID']
+    },
+    {
+      name: 'B2B SaaS Sales',
+      desc: 'Run high-velocity demos, free trial conversion tracking, security reviews, and multi-seat expansion pipelines.',
+      stages: ['Trial Signup', 'Demo Booked', 'Pilot Active', 'Security Review', 'Closed Won'],
+      fields: ['Seat Count', 'Current Tool', 'ARR Tier', 'Security Pack']
+    },
+    {
+      name: 'Real Estate Brokers',
+      desc: 'Match buyer budgets, schedule site visits via WhatsApp reminders, track unit bookings, and commission splits.',
+      stages: ['Portal Inquiry', 'Site Visit Booked', 'Visit Completed', 'Booking Token', 'Registered'],
+      fields: ['Budget Range', 'Preferred Locality', 'BHK / Sq.ft', 'Loan Status']
+    },
+    {
+      name: 'Clinics & Services',
+      desc: 'Convert consultation leads, automate appointment confirmations, and maintain DPDP-compliant client records.',
+      stages: ['Inquiry', 'Consult Booked', 'Plan Shared', 'Follow-Up', 'Enrolled'],
+      fields: ['Service Category', 'Preferred Branch', 'Consent Signed', 'Next Visit']
+    }
+  ];
+
+  function renderIndustries() {
+    document.getElementById('ind-tabs').innerHTML = industries.map((ind, i) => `
+      <button class="btn btn-sm ${i===activeIndustry?'btn-primary':'btn-secondary'}" onclick="activeIndustry=${i};renderIndustries();">${ind.name}</button>`).join('');
+    const cur = industries[activeIndustry];
+    document.getElementById('ind-detail').innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h3 style="font-size:21px;font-weight:800;">${cur.name} Blueprint</h3>
+          <p style="color:var(--text-muted);margin-top:4px;max-width:680px;">${cur.desc}</p>
+        </div>
+        <a href="app.html" class="btn btn-primary btn-sm">Launch Workspace with Blueprint →</a>
+      </div>
+      <div class="label" style="margin-top:18px;">Pre-Configured Pipeline Stages</div>
+      <div class="stage-chain">${cur.stages.map((s, idx) => `<span class="stage-pill">${idx+1}. ${s}</span>`).join(' <span style="color:var(--text-light);">→</span> ')}</div>
+      <div class="label">Default JSONB Custom Fields</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">${cur.fields.map(f => `<span class="badge badge-slate">${f}</span>`).join('')}</div>`;
+  }
+
+  // --- PRICING ---
+  const tiers = [
+    { name: 'Free', usd: 0, desc: 'Solo testing & personal pipeline', featured: false, items: ['Up to 500 contacts', '1 Kanban pipeline', 'BCC Email dropbox', '50 AI credits / month'] },
+    { name: 'Starter', usd: 19, desc: 'Small sales teams (2–10 reps)', featured: false, items: ['Unlimited contacts', '3 Custom pipelines', 'Gmail/Outlook + WhatsApp', '500 AI credits / seat'] },
+    { name: 'Pro / Growth', usd: 49, desc: 'Scaling B2B revenue teams', featured: true, items: ['Unlimited pipelines & JSONB', 'Shared inbox & drip sequences', '2,500 AI credits + RAG Copilot', 'Public REST API + Webhooks'] },
+    { name: 'Enterprise', usd: 99, desc: 'Multi-region & regulated orgs', featured: false, items: ['SAML SSO & SCIM provisioning', 'Field-level permissions', 'Unlimited pooled AI + ZDR SLA', 'Dedicated DPDP & SOC 2 pack'] }
+  ];
+
+  function setBilling(b) {
+    billing = b;
+    document.getElementById('bill-mo').classList.toggle('active', b === 'monthly');
+    document.getElementById('bill-yr').classList.toggle('active', b === 'annual');
+    renderPricing();
+  }
+
+  function renderPricing() {
+    document.getElementById('pricing-grid').innerHTML = tiers.map(t => {
+      const unitUsd = billing === 'annual' ? Math.round(t.usd * 0.8) : t.usd;
+      return `
+        <div class="price-card ${t.featured ? 'featured' : ''}">
+          ${t.featured ? '<span class="badge badge-primary" style="align-self:flex-start;margin-bottom:8px;">Most Popular (2028)</span>' : ''}
+          <h3 style="font-size:18px;font-weight:800;">${t.name}</h3>
+          <p style="font-size:13px;color:var(--text-muted);">${t.desc}</p>
+          <div class="price-num">${fmtSeatPrice(unitUsd)}<span style="font-size:13px;font-weight:500;color:var(--text-muted);">/seat/mo</span></div>
+          <div style="font-size:12px;color:var(--emerald);font-weight:600;">₹0 during 2027 Founding 50 Year</div>
+          <ul class="price-list">${t.items.map(i => `<li><span style="color:var(--emerald);font-weight:800;">✓</span> ${i}</li>`).join('')}</ul>
+          <button class="btn ${t.featured ? 'btn-primary' : 'btn-secondary'}" onclick="openF50Modal()">Claim Free Beta Year</button>
+        </div>`;
+    }).join('');
+  }
+
+  function toggleMatrix() {
+    const m = document.getElementById('comparison-matrix');
+    const open = m.style.display === 'none';
+    m.style.display = open ? 'block' : 'none';
+    document.getElementById('matrix-btn').textContent = open ? 'Hide Feature Comparison Matrix ↑' : 'Show Full Feature Comparison Matrix ↓';
+  }
+
+  // --- FOUNDING 50 MODAL ---
+  function updateF50Counter() {
+    const count = parseInt(localStorage.getItem('pulsecrm_f50_count') || '38', 10);
+    document.getElementById('f50-count-badge').textContent = `${count} / 50 Claimed`;
+    document.getElementById('f50-progress-fill').style.width = Math.min(100, (count / 50) * 100) + '%';
+    document.getElementById('f50-spots-left').textContent = `${Math.max(0, 50 - count)} spots remaining`;
+  }
+  function openF50Modal() { document.getElementById('f50-modal').classList.add('open'); }
+  function closeF50Modal() { document.getElementById('f50-modal').classList.remove('open'); }
+  function submitF50(e) {
+    e.preventDefault();
+    const name = document.getElementById('f50-name').value.trim();
+    const email = document.getElementById('f50-email').value.trim();
+    const company = document.getElementById('f50-company').value.trim();
+    const industry = document.getElementById('f50-industry').value;
+
+    let count = parseInt(localStorage.getItem('pulsecrm_f50_count') || '38', 10);
+    if (!localStorage.getItem('pulsecrm_f50_claimed')) {
+      count = Math.min(50, count + 1);
+      localStorage.setItem('pulsecrm_f50_count', String(count));
+      localStorage.setItem('pulsecrm_f50_claimed', 'true');
+    }
+    localStorage.setItem('pulsecrm_user', JSON.stringify({ name, email, workspace: company, industry, role: 'Founding Member' }));
+    updateF50Counter();
+    closeF50Modal();
+    toast('Spot reserved! Launching your PulseCRM workspace...');
+    setTimeout(() => { window.location.href = 'app.html'; }, 750);
+  }
+
+  // Init
+  updateF50Counter();
+  setCurrency(currency);
+  selectAiSource('wa');
+  renderInbox();
+  renderHubContacts();
+  renderWorkflows();
+  renderIndustries();
+</script>
+</body>
+</html>
